@@ -1,2 +1,18 @@
-# Stabling-the-Unstable
-Developed a card game balance analysis engine inspired by Unstable Unicorns. Implemented Monte Carlo simulations and statistical evaluation of deck configurations, generating gameplay metrics such as interaction density, average game length, card availability, and win-condition pacing.
+# Stabling the Unstable
+
+A C++ simulation and balance analysis engine inspired by Unstable Unicorns.
+
+## Features
+
+- Deck configuration
+- Turn simulation
+- Effect resolution
+- Statistical balance analysis
+
+## Build
+
+```bash
+mkdir build
+cd build
+cmake ..
+cmake --build .
