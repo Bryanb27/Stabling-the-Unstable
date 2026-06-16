@@ -13,4 +13,9 @@ public:
 
     int getHandSize() const;
     int getStableSize() const;
+
+    bool exceedsHandLimit() const;
+    void discardDownTo(int limit);
+
+    void addToStable(const Card& card);
 };

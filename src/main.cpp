@@ -1,23 +1,22 @@
 #include <iostream>
 
-#include "../include/Card.hpp"
-#include "../include/Deck.hpp"
-#include "../include/Player.hpp"
+#include "Game.hpp"
 
-int main() {
+int main()
+{
+    Game game;
 
-    Deck deck;
+    game.setupGame(4);
 
-    deck.addCard(Card("Basic Unicorn", CardType::BasicUnicorn));
-    deck.addCard(Card("Narwhal", CardType::BasicUnicorn));
+    std::cout
+        << "Players: "
+        << game.getPlayerCount()
+        << std::endl;
 
-    Player player;
-
-    player.addCardToHand(deck.draw());
-
-    std::cout << "Cards in hand: "
-              << player.getHandSize()
-              << std::endl;
+    for(int i = 0; i < 10; i++)
+    {
+        game.nextTurn();
+    }
 
     return 0;
 }

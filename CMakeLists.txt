@@ -13,4 +13,5 @@ add_executable(
     src/Card.cpp
     src/Deck.cpp
     src/Player.cpp
+    src/Game.cpp
 )
