@@ -34,15 +34,22 @@ void Game::nextTurn()
 Game::Game()
 {
     currentPlayerIndex = 0;
+    gameOver = false;
 
-    for(int i = 0; i < 50; i++)
+    for(int i = 0; i < 10; i++)
     {
+        /*
         deck.addCard(
             Card(
                 "Basic Unicorn",
                 CardType::BasicUnicorn
             )
-        );
+        );*/
+        deck.addCard(Card("Upgrade Test", CardType::Upgrade));
+        deck.addCard(Card("Downgrade Test", CardType::Downgrade));
+        deck.addCard(Card("Magic Test", CardType::Magic));
+        deck.addCard(Card("Basic Unicorn", CardType::BasicUnicorn));
+        deck.addCard(Card("Magical Unicorn", CardType::MagicalUnicorn));
     }
 }
 
@@ -77,6 +84,15 @@ void Game::setupGame(int numPlayers)
     }
 
     currentPlayerIndex = 0;
+
+    if(numPlayers <= 5)
+    {
+        unicornsToWin = 7;
+    }
+    else
+    {
+        unicornsToWin = 6;
+    }
 }
 
 int Game::getPlayerCount() const
@@ -97,9 +113,10 @@ void Game::mainPhase(Player& player)
 {
     currentPhase = TurnPhase::Main;
 
-    std::cout
-        << "Main Phase"
-        << std::endl;
+    if(player.getHandSize() > 0)
+    {
+        playCard(player, 0);
+    }
 }
 
 void Game::endPhase(Player& player)
@@ -123,4 +140,54 @@ void Game::drawCard(Player& player)
             << "Card drawn"
             << std::endl;
     }
+}
+
+void Game::playCard(Player& player, int handIndex)
+{
+    Card card = player.playCard(handIndex);
+
+    std::cout
+        << "Played: "
+        << card.getName()
+        << std::endl;
+
+    switch(card.getType())
+    {
+        case CardType::BabyUnicorn:
+        case CardType::BasicUnicorn:
+        case CardType::MagicalUnicorn:
+
+            player.addToStable(card);
+            break;
+
+        case CardType::Upgrade:
+
+            player.addUpgrade(card);
+            break;
+
+        case CardType::Downgrade:
+
+            player.addDowngrade(card);
+            break;
+
+        case CardType::Magic:
+
+            discardPile.push_back(card);
+            break;
+
+        case CardType::Neigh:
+
+            discardPile.push_back(card);
+            break;
+    }
+}
+
+Player& Game::getPlayer(int index)
+{
+    return players[index];
+}
+
+bool Game::checkVictory(Player& player)
+{
+    return player.hasWon(unicornsToWin);
 }

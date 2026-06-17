@@ -13,9 +13,23 @@ int main()
         << game.getPlayerCount()
         << std::endl;
 
-    for(int i = 0; i < 10; i++)
+    for(int i = 0; i < 30; i++)
     {
+        std::cout << "\n=== BEFORE TURN ===\n";
+
+        for(int j = 0; j < game.getPlayerCount(); j++)
+        {
+            std::cout << "Player " << j + 1 << ": ";
+            game.getPlayer(j).printState();
+        }
+
         game.nextTurn();
+
+        for(int j = 0; j < game.getPlayerCount(); j++)
+        {
+            std::cout << "Player " << j + 1 << ": ";
+            game.getPlayer(j).printState();
+        }
     }
 
     return 0;
